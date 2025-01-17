@@ -38,9 +38,12 @@
             this.managedSolutionsDataGrid = new System.Windows.Forms.DataGridView();
             this.lblOutput = new System.Windows.Forms.Label();
             this.rtbLogs = new System.Windows.Forms.RichTextBox();
+            this.closeBanner = new System.Windows.Forms.Label();
+            this.bannerBox = new System.Windows.Forms.PictureBox();
             this.toolStripMenu.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.managedSolutionsDataGrid)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bannerBox)).BeginInit();
             this.SuspendLayout();
             // 
             // toolStripMenu
@@ -52,8 +55,8 @@
             this.tsbRemoveUnamangedLayers});
             this.toolStripMenu.Location = new System.Drawing.Point(0, 0);
             this.toolStripMenu.Name = "toolStripMenu";
-            this.toolStripMenu.Padding = new System.Windows.Forms.Padding(0, 0, 4, 0);
-            this.toolStripMenu.Size = new System.Drawing.Size(1920, 42);
+            this.toolStripMenu.Padding = new System.Windows.Forms.Padding(0, 0, 3, 0);
+            this.toolStripMenu.Size = new System.Drawing.Size(1440, 34);
             this.toolStripMenu.TabIndex = 4;
             this.toolStripMenu.Text = "toolStrip1";
             // 
@@ -61,21 +64,21 @@
             // 
             this.tsbGetSolutions.Image = ((System.Drawing.Image)(resources.GetObject("tsbGetSolutions.Image")));
             this.tsbGetSolutions.Name = "tsbGetSolutions";
-            this.tsbGetSolutions.Size = new System.Drawing.Size(200, 36);
+            this.tsbGetSolutions.Size = new System.Drawing.Size(158, 29);
             this.tsbGetSolutions.Text = "Load Solutions";
             this.tsbGetSolutions.Click += new System.EventHandler(this.tsbGetSolutions_Click);
             // 
             // tssSeparator1
             // 
             this.tssSeparator1.Name = "tssSeparator1";
-            this.tssSeparator1.Size = new System.Drawing.Size(6, 42);
+            this.tssSeparator1.Size = new System.Drawing.Size(6, 34);
             // 
             // tsbRemoveUnamangedLayers
             // 
             this.tsbRemoveUnamangedLayers.Image = ((System.Drawing.Image)(resources.GetObject("tsbRemoveUnamangedLayers.Image")));
             this.tsbRemoveUnamangedLayers.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbRemoveUnamangedLayers.Name = "tsbRemoveUnamangedLayers";
-            this.tsbRemoveUnamangedLayers.Size = new System.Drawing.Size(216, 36);
+            this.tsbRemoveUnamangedLayers.Size = new System.Drawing.Size(167, 29);
             this.tsbRemoveUnamangedLayers.Text = "Delete solutions";
             this.tsbRemoveUnamangedLayers.Click += new System.EventHandler(this.tsbDeleteSolutions_Click);
             // 
@@ -87,28 +90,28 @@
             this.tableLayoutPanel2.ColumnCount = 2;
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 15F));
             this.tableLayoutPanel2.Controls.Add(this.label2, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.managedSolutionsDataGrid, 0, 2);
             this.tableLayoutPanel2.Controls.Add(this.lblOutput, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.rtbLogs, 1, 2);
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(14, 65);
-            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(6);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(10, 52);
+            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 3;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(1906, 1010);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(1430, 808);
             this.tableLayoutPanel2.TabIndex = 7;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(6, 0);
-            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Location = new System.Drawing.Point(4, 0);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(259, 25);
+            this.label2.Size = new System.Drawing.Size(192, 20);
             this.label2.TabIndex = 0;
             this.label2.Text = "Select managed solutions";
             // 
@@ -123,24 +126,24 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.managedSolutionsDataGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.managedSolutionsDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.managedSolutionsDataGrid.Location = new System.Drawing.Point(6, 31);
-            this.managedSolutionsDataGrid.Margin = new System.Windows.Forms.Padding(6);
+            this.managedSolutionsDataGrid.Location = new System.Drawing.Point(4, 25);
+            this.managedSolutionsDataGrid.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.managedSolutionsDataGrid.Name = "managedSolutionsDataGrid";
             this.managedSolutionsDataGrid.ReadOnly = true;
             this.managedSolutionsDataGrid.RowHeadersVisible = false;
             this.managedSolutionsDataGrid.RowHeadersWidth = 82;
             this.managedSolutionsDataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.managedSolutionsDataGrid.ShowEditingIcon = false;
-            this.managedSolutionsDataGrid.Size = new System.Drawing.Size(559, 988);
+            this.managedSolutionsDataGrid.Size = new System.Drawing.Size(421, 791);
             this.managedSolutionsDataGrid.TabIndex = 1;
             // 
             // lblOutput
             // 
             this.lblOutput.AutoSize = true;
-            this.lblOutput.Location = new System.Drawing.Point(577, 0);
-            this.lblOutput.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.lblOutput.Location = new System.Drawing.Point(433, 0);
+            this.lblOutput.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblOutput.Name = "lblOutput";
-            this.lblOutput.Size = new System.Drawing.Size(76, 25);
+            this.lblOutput.Size = new System.Drawing.Size(58, 20);
             this.lblOutput.TabIndex = 10;
             this.lblOutput.Text = "Output";
             // 
@@ -149,28 +152,55 @@
             this.rtbLogs.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.rtbLogs.Location = new System.Drawing.Point(577, 31);
-            this.rtbLogs.Margin = new System.Windows.Forms.Padding(6);
+            this.rtbLogs.Location = new System.Drawing.Point(433, 25);
+            this.rtbLogs.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.rtbLogs.Name = "rtbLogs";
-            this.rtbLogs.Size = new System.Drawing.Size(1323, 988);
+            this.rtbLogs.Size = new System.Drawing.Size(993, 791);
             this.rtbLogs.TabIndex = 2;
             this.rtbLogs.Text = "";
             // 
+            // closeBanner
+            // 
+            this.closeBanner.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.closeBanner.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.closeBanner.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.closeBanner.Location = new System.Drawing.Point(1408, 23);
+            this.closeBanner.Name = "closeBanner";
+            this.closeBanner.Size = new System.Drawing.Size(20, 20);
+            this.closeBanner.TabIndex = 11;
+            this.closeBanner.Text = "X";
+            this.closeBanner.Visible = false;
+            // 
+            // bannerBox
+            // 
+            this.bannerBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.bannerBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.bannerBox.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.bannerBox.Location = new System.Drawing.Point(802, 23);
+            this.bannerBox.Name = "bannerBox";
+            this.bannerBox.Size = new System.Drawing.Size(600, 250);
+            this.bannerBox.TabIndex = 10;
+            this.bannerBox.TabStop = false;
+            this.bannerBox.Visible = false;
+            // 
             // MyPluginControl
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.closeBanner);
+            this.Controls.Add(this.bannerBox);
             this.Controls.Add(this.tableLayoutPanel2);
             this.Controls.Add(this.toolStripMenu);
-            this.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
+            this.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.Name = "MyPluginControl";
-            this.Size = new System.Drawing.Size(1920, 1081);
+            this.Size = new System.Drawing.Size(1440, 865);
             this.Load += new System.EventHandler(this.MyPluginControl_Load);
             this.toolStripMenu.ResumeLayout(false);
             this.toolStripMenu.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.managedSolutionsDataGrid)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bannerBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -186,5 +216,7 @@
         private System.Windows.Forms.ToolStripButton tsbRemoveUnamangedLayers;
         private System.Windows.Forms.RichTextBox rtbLogs;
         private System.Windows.Forms.Label lblOutput;
+        private System.Windows.Forms.Label closeBanner;
+        private System.Windows.Forms.PictureBox bannerBox;
     }
 }

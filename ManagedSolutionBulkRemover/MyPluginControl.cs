@@ -14,6 +14,7 @@ using McTools.Xrm.Connection;
 using System.Activities.Expressions;
 using XrmToolBox.Extensibility.Args;
 using XrmToolBox.Extensibility.Interfaces;
+using System.Net.Http;
 
 namespace ManagedSolutionBulkRemover
 {
@@ -34,6 +35,8 @@ namespace ManagedSolutionBulkRemover
         public MyPluginControl()
         {
             InitializeComponent();
+            LoadAdBannerAsync();
+
         }
 
         private void MyPluginControl_Load(object sender, EventArgs e)
@@ -190,5 +193,64 @@ namespace ManagedSolutionBulkRemover
         {
             ExecuteMethod(RemoveSolutions);
         }
+
+        private async Task LoadAdBannerAsync()
+        {
+            try
+            {
+                // Fetch ad details from Google Ad Manager API or your endpoint
+                var adDetails = await FetchAdDetailsAsync("http://ads.owware.com/managedsolutionbulkremover");
+                if (adDetails != null && !string.IsNullOrEmpty(adDetails.ImageUrl))
+                {
+                    AddAdBanner(adDetails);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle any errors during ad fetching (e.g., log or show a message)
+            }
+        }
+
+        private async Task<AdDetails> FetchAdDetailsAsync(string apiUrl)
+        {
+            using (HttpClient client = new HttpClient())
+            {
+                var response = await client.GetAsync(apiUrl);
+                if (response.IsSuccessStatusCode)
+                {
+                    // Deserialize response to get ad details (e.g., JSON to AdDetails object)
+                    var json = await response.Content.ReadAsStringAsync();
+                    return Newtonsoft.Json.JsonConvert.DeserializeObject<AdDetails>(json);
+                }
+            }
+            return null;
+        }
+
+        private void AddAdBanner(AdDetails adDetails)
+        {
+            bannerBox.ImageLocation = adDetails.ImageUrl;
+            bannerBox.Visible = true;
+            closeBanner.Visible = true;
+            closeBanner.Click += (sender, e) => { bannerBox.Visible = false; closeBanner.Visible = false; };
+            // Handle click event for ad actions
+            bannerBox.Click += (sender, e) =>
+            {
+                if (!string.IsNullOrEmpty(adDetails.ClickUrl))
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = adDetails.ClickUrl,
+                        UseShellExecute = true
+                    });
+                }
+            };
+        }
+    }
+
+    // AdDetails class to deserialize API response
+    public class AdDetails
+    {
+        public string ImageUrl { get; set; }
+        public string ClickUrl { get; set; }
     }
 }
