@@ -1,0 +1,36 @@
+name: Build and Publish XrmToolBox Plugin
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  build:
+    runs-on: windows-2019
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup NuGet
+      uses: nuget/setup-nuget@v2
+      
+    - name: Add msbuild to PATH
+      uses: microsoft/setup-msbuild@v2
+  
+    - name: Restore NuGet packages
+      run: nuget restore ManagedSolutionBulkRemover.sln
+  
+    - name: Build the solution
+      run: msbuild ManagedSolutionBulkRemover.sln /p:Configuration=Release
+
+    - name: Pack NuGet package
+      run: |
+        nuget pack ManagedSolutionBulkRemover/ManagedSolutionBulkRemover.nuspec -Properties Configuration=Release -OutputDirectory ./nuget-output
+    - name: Publish to NuGet
+      env:
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      run: |
+        nuget push ./nuget-output/*.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey $NUGET_API_KEY
