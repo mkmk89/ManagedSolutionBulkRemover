@@ -1,9 +1,6 @@
 name: Build and Publish XrmToolBox Plugin
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch: # Allows manual triggering
 
 jobs:
@@ -25,12 +22,37 @@ jobs:
   
     - name: Build the solution
       run: msbuild ManagedSolutionBulkRemover.sln /p:Configuration=Release
+    
+    - name: Set version
+      id: set_version
+      run: |
+        # Get today's date in yyyy.MM.DD format using PowerShell
+        $VERSION_DATE = (Get-Date -Format "yyyy.MM.dd")
+        
+        # Incremental build number (using GitHub run number or a similar method)
+        $INCREMENTAL_BUILD_NUMBER = $env:GITHUB_RUN_NUMBER
+        
+        # Set the full version
+        $PACKAGE_VERSION = "$VERSION_DATE.$INCREMENTAL_BUILD_NUMBER"
+        
+        Write-Host "Package version: $PACKAGE_VERSION"
+        
+        # Set the version to an environment variable for later steps
+        echo "PACKAGE_VERSION=$PACKAGE_VERSION" >> $env:GITHUB_ENV
 
     - name: Pack NuGet package
       run: |
-        nuget pack ManagedSolutionBulkRemover/ManagedSolutionBulkRemover.nuspec -Properties Configuration=Release -OutputDirectory ./nuget-output
+        nuget pack ManagedSolutionBulkRemover/ManagedSolutionBulkRemover.nuspec -Properties Configuration=Release -Version ${{ env.PACKAGE_VERSION }} -OutputDirectory ./nuget-output
+
     - name: Publish to NuGet
-      env:
-        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
       run: |
-        nuget push ./nuget-output/*.nupkg -Source https://api.nuget.org/v3/index.json -ApiKey $NUGET_API_KEY
+        # Find the .nupkg file in the nuget-output directory
+        $nupkg_file = Get-ChildItem -Path ./nuget-output -Filter *.nupkg | Select-Object -First 1
+        
+        if ($nupkg_file) {
+          # Push the .nupkg file to NuGet
+          nuget push $nupkg_file.FullName -Source https://api.nuget.org/v3/index.json -ApiKey ${{ secrets.NUGET_API_KEY }}
+        } else {
+          Write-Host "No .nupkg file found!"
+          exit 1
+        }
