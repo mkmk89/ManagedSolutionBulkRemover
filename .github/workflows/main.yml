@@ -36,9 +36,15 @@ jobs:
     
     - name: Update version dynamically
       run: |
-        # Update the version in AssemblyInfo.cs or csproj using sed
-        sed -i "s/\[assembly: AssemblyVersion(\".*\"\)]/\[assembly: AssemblyVersion(\"$PACKAGE_VERSION\")\]/" **/Properties/AssemblyInfo.cs
-        sed -i "s/\[assembly: AssemblyFileVersion(\".*\"\)]/\[assembly: AssemblyFileVersion(\"$PACKAGE_VERSION\")\]/" **/Properties/AssemblyInfo.cs
+        # Use PowerShell to update version in AssemblyInfo.cs
+        $packageVersion = $env:PACKAGE_VERSION
+        Write-Host "Updating AssemblyVersion and AssemblyFileVersion to $packageVersion"
+
+        # Update AssemblyVersion and AssemblyFileVersion using PowerShell to replace in AssemblyInfo.cs
+        (Get-Content "**/Properties/AssemblyInfo.cs") | ForEach-Object {
+          $_ -replace '\[assembly: AssemblyVersion\(".*"\)\]', "[assembly: AssemblyVersion(`"$packageVersion`")]"
+          $_ -replace '\[assembly: AssemblyFileVersion\(".*"\)\]', "[assembly: AssemblyFileVersion(`"$packageVersion`")]"
+        } | Set-Content "**/Properties/AssemblyInfo.cs"
     
     - name: Restore NuGet packages
       run: nuget restore ManagedSolutionBulkRemover.sln
