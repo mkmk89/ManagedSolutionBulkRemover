@@ -16,9 +16,6 @@ jobs:
       
     - name: Add msbuild to PATH
       uses: microsoft/setup-msbuild@v2
-  
-    - name: Restore NuGet packages
-      run: nuget restore ManagedSolutionBulkRemover.sln
     
     - name: Set version
       id: set_version
@@ -36,7 +33,16 @@ jobs:
         
         # Set the version to an environment variable for later steps
         echo "PACKAGE_VERSION=$PACKAGE_VERSION" >> $env:GITHUB_ENV
-
+    
+    - name: Update version dynamically
+      run: |
+        # Update the version in AssemblyInfo.cs or csproj using sed
+        sed -i "s/\[assembly: AssemblyVersion(\".*\"\)]/\[assembly: AssemblyVersion(\"$PACKAGE_VERSION\")\]/" **/Properties/AssemblyInfo.cs
+        sed -i "s/\[assembly: AssemblyFileVersion(\".*\"\)]/\[assembly: AssemblyFileVersion(\"$PACKAGE_VERSION\")\]/" **/Properties/AssemblyInfo.cs
+    
+    - name: Restore NuGet packages
+      run: nuget restore ManagedSolutionBulkRemover.sln
+      
     - name: Build the solution
       run: msbuild ManagedSolutionBulkRemover.sln /p:Configuration=Release /p:AssemblyVersion=${{ env.PACKAGE_VERSION }} /p:FileVersion=${{ env.PACKAGE_VERSION }} /p:InformationalVersion=${{ env.PACKAGE_VERSION }}
     
