@@ -40,11 +40,15 @@ jobs:
         $packageVersion = $env:PACKAGE_VERSION
         Write-Host "Updating AssemblyVersion and AssemblyFileVersion to $packageVersion"
 
-        # Update AssemblyVersion and AssemblyFileVersion using PowerShell to replace in AssemblyInfo.cs
-        (Get-Content "**/Properties/AssemblyInfo.cs") | ForEach-Object {
-          $_ -replace '\[assembly: AssemblyVersion\(".*"\)\]', "[assembly: AssemblyVersion(`"$packageVersion`")]"
-          $_ -replace '\[assembly: AssemblyFileVersion\(".*"\)\]', "[assembly: AssemblyFileVersion(`"$packageVersion`")]"
-        } | Set-Content "**/Properties/AssemblyInfo.cs"
+        # Get the content of the AssemblyInfo.cs file
+        $content = Get-Content "**/Properties/AssemblyInfo.cs"
+
+        # Replace AssemblyVersion and AssemblyFileVersion
+        $content = $content -replace '\[assembly: AssemblyVersion\(".*"\)\]', "[assembly: AssemblyVersion(`"$packageVersion`")]"
+        $content = $content -replace '\[assembly: AssemblyFileVersion\(".*"\)\]', "[assembly: AssemblyFileVersion(`"$packageVersion`")]"
+
+        # Save the updated content back to the file
+        Set-Content "**/Properties/AssemblyInfo.cs" $content
     
     - name: Restore NuGet packages
       run: nuget restore ManagedSolutionBulkRemover.sln
