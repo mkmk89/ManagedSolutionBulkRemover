@@ -11,6 +11,7 @@ namespace ManagedSolutionBulkRemover
 {
     public class SolutionItem
     {
+        public bool Selected { get; set; }
         public string UniqueName { get; set; }
         public string FriendlyName { get; set; }
         public string Version { get; set; }

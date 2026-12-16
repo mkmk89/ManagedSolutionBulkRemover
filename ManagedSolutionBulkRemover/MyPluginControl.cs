@@ -21,6 +21,7 @@ namespace ManagedSolutionBulkRemover
     public partial class MyPluginControl : PluginControlBase, IStatusBarMessenger, IGitHubPlugin
     {
         private Settings mySettings;
+        private List<SolutionItem> solutions = new List<SolutionItem>();
         public event EventHandler<StatusBarMessageEventArgs> SendMessageToStatusBar;
 
 
@@ -78,13 +79,14 @@ namespace ManagedSolutionBulkRemover
                         MessageBox.Show(args.Error.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                     var result = args.Result as EntityCollection;
-                    managedSolutionsDataGrid.DataSource = result.Entities.Select(
+                    solutions = result.Entities.Select(
                         x => new SolutionItem()
                         {
                             UniqueName = x.Contains("uniquename") ? (string)x.Attributes["uniquename"] : string.Empty,
                             FriendlyName = x.Contains("friendlyname") ? (string)x.Attributes["friendlyname"] : string.Empty,
                             Version = (string)x.Attributes["version"],
                         }).OrderBy(x => x.UniqueName).ToList();
+                    ApplyFilter();
                 }
             });
         }
@@ -93,15 +95,14 @@ namespace ManagedSolutionBulkRemover
         {
             Logic logic = new Logic(Service);
 
-            if (managedSolutionsDataGrid.SelectedRows.Count == 0)
+            managedSolutionsDataGrid.EndEdit();
+            List<SolutionItem> selectedRows = solutions.Where(x => x.Selected).ToList();
+            if (selectedRows.Count == 0)
             {
                 MessageBox.Show("Please select at least one solution");
                 return;
             }
-            List<SolutionItem> selectedRows = new List<SolutionItem>();
-            foreach (DataGridViewRow row in managedSolutionsDataGrid.SelectedRows)
-                selectedRows.Add(row.DataBoundItem as SolutionItem);
-            var dialogResult = MessageBox.Show($"Are you sure you want to remove all selected solutions?", "Warining", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            var dialogResult = MessageBox.Show($"Are you sure you want to remove {selectedRows.Count} selected solution(s)?", "Warining", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
             if (dialogResult == DialogResult.Cancel)
                 return;
 
@@ -159,10 +160,8 @@ namespace ManagedSolutionBulkRemover
         {
             base.UpdateConnection(newService, detail, actionName, parameter);
 
-            managedSolutionsDataGrid.DataSource = new List<SolutionItem>();
-            managedSolutionsDataGrid.Columns[0].FillWeight = 200;
-            managedSolutionsDataGrid.Columns[1].FillWeight = 300;
-            managedSolutionsDataGrid.Columns[2].FillWeight = 100;
+            solutions = new List<SolutionItem>();
+            ApplyFilter();
 
             if (mySettings != null && detail != null)
             {
@@ -192,6 +191,79 @@ namespace ManagedSolutionBulkRemover
         private void tsbDeleteSolutions_Click(object sender, EventArgs e)
         {
             ExecuteMethod(RemoveSolutions);
+        }
+
+        private void ApplyFilter()
+        {
+            string filter = tstbFilter.Text.Trim();
+
+            managedSolutionsDataGrid.EndEdit();
+            managedSolutionsDataGrid.DataSource = solutions.Where(
+                x => filter.Length == 0
+                    || x.UniqueName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
+                    || x.FriendlyName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+
+            SetGridColumns();
+            UpdateSelectionCount();
+        }
+
+        private void SetGridColumns()
+        {
+            if (managedSolutionsDataGrid.Columns.Count == 0)
+                return;
+
+            foreach (DataGridViewColumn column in managedSolutionsDataGrid.Columns)
+                column.ReadOnly = column.Name != nameof(SolutionItem.Selected);
+
+            var selectedColumn = managedSolutionsDataGrid.Columns[nameof(SolutionItem.Selected)];
+            selectedColumn.HeaderText = string.Empty;
+            selectedColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            selectedColumn.Width = 40;
+            selectedColumn.DisplayIndex = 0;
+
+            managedSolutionsDataGrid.Columns[nameof(SolutionItem.UniqueName)].FillWeight = 200;
+            managedSolutionsDataGrid.Columns[nameof(SolutionItem.FriendlyName)].FillWeight = 300;
+            managedSolutionsDataGrid.Columns[nameof(SolutionItem.Version)].FillWeight = 100;
+        }
+
+        private void SetSelected(IEnumerable<SolutionItem> items, bool selected)
+        {
+            managedSolutionsDataGrid.EndEdit();
+            foreach (var item in items)
+                item.Selected = selected;
+            managedSolutionsDataGrid.Invalidate();
+            UpdateSelectionCount();
+        }
+
+        private void UpdateSelectionCount()
+        {
+            lblSelectionCount.Text = $"{solutions.Count(x => x.Selected)} selected of {solutions.Count}";
+        }
+
+        private void tstbFilter_TextChanged(object sender, EventArgs e)
+        {
+            ApplyFilter();
+        }
+
+        private void tsbSelectAll_Click(object sender, EventArgs e)
+        {
+            SetSelected(managedSolutionsDataGrid.Rows.Cast<DataGridViewRow>().Select(x => (SolutionItem)x.DataBoundItem).ToList(), true);
+        }
+
+        private void tsbClearSelection_Click(object sender, EventArgs e)
+        {
+            SetSelected(solutions, false);
+        }
+
+        private void managedSolutionsDataGrid_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (managedSolutionsDataGrid.IsCurrentCellDirty)
+                managedSolutionsDataGrid.CommitEdit(DataGridViewDataErrorContexts.Commit);
+        }
+
+        private void managedSolutionsDataGrid_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            UpdateSelectionCount();
         }
 
         private async Task LoadAdBannerAsync()
