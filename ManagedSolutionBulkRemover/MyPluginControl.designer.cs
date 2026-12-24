@@ -33,8 +33,15 @@
             this.tsbGetSolutions = new System.Windows.Forms.ToolStripButton();
             this.tssSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.tsbRemoveUnamangedLayers = new System.Windows.Forms.ToolStripButton();
+            this.tssSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            this.tslFilter = new System.Windows.Forms.ToolStripLabel();
+            this.tstbFilter = new System.Windows.Forms.ToolStripTextBox();
+            this.tssSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            this.tsbSelectAll = new System.Windows.Forms.ToolStripButton();
+            this.tsbClearSelection = new System.Windows.Forms.ToolStripButton();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.label2 = new System.Windows.Forms.Label();
+            this.lblSelectionCount = new System.Windows.Forms.Label();
             this.managedSolutionsDataGrid = new System.Windows.Forms.DataGridView();
             this.lblOutput = new System.Windows.Forms.Label();
             this.rtbLogs = new System.Windows.Forms.RichTextBox();
@@ -52,7 +59,13 @@
             this.toolStripMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsbGetSolutions,
             this.tssSeparator1,
-            this.tsbRemoveUnamangedLayers});
+            this.tsbRemoveUnamangedLayers,
+            this.tssSeparator2,
+            this.tslFilter,
+            this.tstbFilter,
+            this.tssSeparator3,
+            this.tsbSelectAll,
+            this.tsbClearSelection});
             this.toolStripMenu.Location = new System.Drawing.Point(0, 0);
             this.toolStripMenu.Name = "toolStripMenu";
             this.toolStripMenu.Padding = new System.Windows.Forms.Padding(0, 0, 3, 0);
@@ -82,6 +95,48 @@
             this.tsbRemoveUnamangedLayers.Text = "Delete solutions";
             this.tsbRemoveUnamangedLayers.Click += new System.EventHandler(this.tsbDeleteSolutions_Click);
             // 
+            // tssSeparator2
+            // 
+            this.tssSeparator2.Name = "tssSeparator2";
+            this.tssSeparator2.Size = new System.Drawing.Size(6, 34);
+            // 
+            // tslFilter
+            // 
+            this.tslFilter.Name = "tslFilter";
+            this.tslFilter.Size = new System.Drawing.Size(50, 29);
+            this.tslFilter.Text = "Filter:";
+            // 
+            // tstbFilter
+            // 
+            this.tstbFilter.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.tstbFilter.Name = "tstbFilter";
+            this.tstbFilter.Size = new System.Drawing.Size(250, 34);
+            this.tstbFilter.ToolTipText = "Filter by unique name or friendly name";
+            this.tstbFilter.TextChanged += new System.EventHandler(this.tstbFilter_TextChanged);
+            // 
+            // tssSeparator3
+            // 
+            this.tssSeparator3.Name = "tssSeparator3";
+            this.tssSeparator3.Size = new System.Drawing.Size(6, 34);
+            // 
+            // tsbSelectAll
+            // 
+            this.tsbSelectAll.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.tsbSelectAll.Name = "tsbSelectAll";
+            this.tsbSelectAll.Size = new System.Drawing.Size(86, 29);
+            this.tsbSelectAll.Text = "Select all";
+            this.tsbSelectAll.ToolTipText = "Select all solutions shown in the list";
+            this.tsbSelectAll.Click += new System.EventHandler(this.tsbSelectAll_Click);
+            // 
+            // tsbClearSelection
+            // 
+            this.tsbClearSelection.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.tsbClearSelection.Name = "tsbClearSelection";
+            this.tsbClearSelection.Size = new System.Drawing.Size(134, 29);
+            this.tsbClearSelection.Text = "Clear selection";
+            this.tsbClearSelection.ToolTipText = "Clear selection of all solutions";
+            this.tsbClearSelection.Click += new System.EventHandler(this.tsbClearSelection_Click);
+            // 
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -92,6 +147,7 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 70F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 15F));
             this.tableLayoutPanel2.Controls.Add(this.label2, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.lblSelectionCount, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.managedSolutionsDataGrid, 0, 2);
             this.tableLayoutPanel2.Controls.Add(this.lblOutput, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.rtbLogs, 1, 2);
@@ -101,7 +157,7 @@
             this.tableLayoutPanel2.RowCount = 3;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(1430, 808);
             this.tableLayoutPanel2.TabIndex = 7;
             // 
@@ -114,6 +170,16 @@
             this.label2.Size = new System.Drawing.Size(192, 20);
             this.label2.TabIndex = 0;
             this.label2.Text = "Select managed solutions";
+            // 
+            // lblSelectionCount
+            // 
+            this.lblSelectionCount.AutoSize = true;
+            this.lblSelectionCount.Location = new System.Drawing.Point(4, 20);
+            this.lblSelectionCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSelectionCount.Name = "lblSelectionCount";
+            this.lblSelectionCount.Size = new System.Drawing.Size(116, 20);
+            this.lblSelectionCount.TabIndex = 11;
+            this.lblSelectionCount.Text = "0 selected of 0";
             // 
             // managedSolutionsDataGrid
             // 
@@ -129,13 +195,14 @@
             this.managedSolutionsDataGrid.Location = new System.Drawing.Point(4, 25);
             this.managedSolutionsDataGrid.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.managedSolutionsDataGrid.Name = "managedSolutionsDataGrid";
-            this.managedSolutionsDataGrid.ReadOnly = true;
             this.managedSolutionsDataGrid.RowHeadersVisible = false;
             this.managedSolutionsDataGrid.RowHeadersWidth = 82;
             this.managedSolutionsDataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.managedSolutionsDataGrid.ShowEditingIcon = false;
             this.managedSolutionsDataGrid.Size = new System.Drawing.Size(421, 791);
             this.managedSolutionsDataGrid.TabIndex = 1;
+            this.managedSolutionsDataGrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.managedSolutionsDataGrid_CellValueChanged);
+            this.managedSolutionsDataGrid.CurrentCellDirtyStateChanged += new System.EventHandler(this.managedSolutionsDataGrid_CurrentCellDirtyStateChanged);
             // 
             // lblOutput
             // 
@@ -218,5 +285,12 @@
         private System.Windows.Forms.Label lblOutput;
         private System.Windows.Forms.Label closeBanner;
         private System.Windows.Forms.PictureBox bannerBox;
+        private System.Windows.Forms.ToolStripSeparator tssSeparator2;
+        private System.Windows.Forms.ToolStripLabel tslFilter;
+        private System.Windows.Forms.ToolStripTextBox tstbFilter;
+        private System.Windows.Forms.ToolStripSeparator tssSeparator3;
+        private System.Windows.Forms.ToolStripButton tsbSelectAll;
+        private System.Windows.Forms.ToolStripButton tsbClearSelection;
+        private System.Windows.Forms.Label lblSelectionCount;
     }
 }
